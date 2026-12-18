@@ -4,7 +4,7 @@
 (a) Workflow: pretrained MACE-OFF24 -> our wB97X-D3 reference data -> transfer learning by multihead fine-tuning
     with replay -> validation -> reactive cure MD -> network properties -> rate conversion -> experiment, with the
     feedback of condensed-phase / active-learning frames from MD into the data, and the OPLS-AA baseline.
-(b) Architectures: single-head sequential fine-tuning (Gen 1-3) against the two-head model with replay
+(b) Architectures: single-head sequential fine-tuning (Gen 1-3b) against the two-head model with replay
     (Gen 4 onward, MACE-RxN). Only facts stated in the manuscript are drawn (no layer counts).
 Usage (from MD_test/analysis_v2):
   ../../.venv/Scripts/python.exe make_workflow_schematic.py --out ../manuscript_figures/review_2026-12-17/fig1_workflow
@@ -105,7 +105,7 @@ def head_stack(ax, x0, y0, w, title, sub, heads, note):
 def panel_b(ax):
     ax.set_axis_off()
     ax.set_title("(b)  Model architectures", loc="left")
-    head_stack(ax, 0.008, 0.0, 0.43, "Single head (Gen 1–3)", "sequential fine-tuning, one data set",
+    head_stack(ax, 0.008, 0.0, 0.43, "Single head (Gen 1–3b)", "sequential fine-tuning, one data set",
                [("readout", FILL["train"], pv.AQUA, "E, F = −∇E\nour ωB97X-D3 data")],
                "elements truncated to H C N O F;\ngeneral chemistry is forgotten")
     head_stack(ax, 0.53, 0.0, 0.46, "Two heads with replay (Gen 4 → MACE-RxN)", "one shared body, two output heads",
